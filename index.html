@@ -1,0 +1,776 @@
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   MusicLab - Plataforma Interactiva de Creación Musical
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+ </head>
+ <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <!-- Header / Navbar -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <a class="flex items-center space-x-2" href="#">
+     <img alt="Logo de MusicLab, icono estilizado con notas musicales en colores vibrantes" class="w-10 h-10" height="40" src="https://storage.googleapis.com/a1aa/image/304cd177-aff5-4582-b6c4-0535e2cae5e5.jpg" width="40"/>
+     <span class="text-2xl font-semibold text-indigo-600">
+      MusicLab
+     </span>
+    </a>
+    <nav class="hidden md:flex space-x-8 font-medium text-gray-700">
+     <a class="hover:text-indigo-600 transition" href="#creacion">
+      Creación
+     </a>
+     <a class="hover:text-indigo-600 transition" href="#voces">
+      Voces
+     </a>
+     <a class="hover:text-indigo-600 transition" href="#instrumentos">
+      Instrumentos
+     </a>
+     <a class="hover:text-indigo-600 transition" href="#panel">
+      Panel
+     </a>
+     <a class="hover:text-indigo-600 transition" href="#comunidad">
+      Comunidad
+     </a>
+    </nav>
+    <button aria-label="Abrir menú" class="md:hidden text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-600" id="menu-btn">
+     <i class="fas fa-bars fa-lg">
+     </i>
+    </button>
+   </div>
+   <!-- Mobile menu -->
+   <nav aria-label="Menú móvil" class="hidden md:hidden bg-white border-t border-gray-200" id="mobile-menu">
+    <a class="block px-4 py-3 border-b border-gray-200 hover:bg-indigo-50" href="#creacion">
+     Creación
+    </a>
+    <a class="block px-4 py-3 border-b border-gray-200 hover:bg-indigo-50" href="#voces">
+     Voces
+    </a>
+    <a class="block px-4 py-3 border-b border-gray-200 hover:bg-indigo-50" href="#instrumentos">
+     Instrumentos
+    </a>
+    <a class="block px-4 py-3 border-b border-gray-200 hover:bg-indigo-50" href="#panel">
+     Panel
+    </a>
+    <a class="block px-4 py-3 hover:bg-indigo-50" href="#comunidad">
+     Comunidad
+    </a>
+   </nav>
+  </header>
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
+   <!-- Hero Section -->
+   <section class="text-center max-w-4xl mx-auto">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-indigo-600 mb-4">
+     Da vida a tu música con MusicLab
+    </h1>
+    <p class="text-lg sm:text-xl text-gray-700 mb-8">
+     Plataforma interactiva para crear canciones desde cero, personalizar letras, géneros, estilos y voces. ¡Experimenta, colabora y comparte tu música fácilmente!
+    </p>
+    <a class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-md text-lg font-semibold hover:bg-indigo-700 transition" href="#creacion">
+     Comienza a Crear
+    </a>
+   </section>
+   <!-- Creación Musical desde Cero -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="creacion">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Creación Musical desde Cero
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <!-- Añadir Letra -->
+     <div class="flex flex-col">
+      <label class="font-semibold mb-2 text-gray-800" for="letra">
+       Añadir Letra
+      </label>
+      <textarea class="resize-y border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-sans text-gray-900" id="letra" placeholder="Escribe la letra de tu canción aquí..." rows="10"></textarea>
+      <div class="mt-2 flex space-x-2 text-gray-600 text-sm">
+       <button aria-label="Negrita" class="px-2 py-1 rounded hover:bg-indigo-100" onclick="document.execCommand('bold')" type="button">
+        <i class="fas fa-bold">
+        </i>
+       </button>
+       <button aria-label="Cursiva" class="px-2 py-1 rounded hover:bg-indigo-100" onclick="document.execCommand('italic')" type="button">
+        <i class="fas fa-italic">
+        </i>
+       </button>
+       <button aria-label="Subrayado" class="px-2 py-1 rounded hover:bg-indigo-100" onclick="document.execCommand('underline')" type="button">
+        <i class="fas fa-underline">
+        </i>
+       </button>
+       <button aria-label="Deshacer" class="px-2 py-1 rounded hover:bg-indigo-100" onclick="document.execCommand('undo')" type="button">
+        <i class="fas fa-undo">
+        </i>
+       </button>
+       <button aria-label="Rehacer" class="px-2 py-1 rounded hover:bg-indigo-100" onclick="document.execCommand('redo')" type="button">
+        <i class="fas fa-redo">
+        </i>
+       </button>
+      </div>
+     </div>
+     <!-- Seleccionar Género Musical -->
+     <div class="flex flex-col">
+      <label class="font-semibold mb-2 text-gray-800" for="genero">
+       Seleccionar Género Musical
+      </label>
+      <select class="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" id="genero">
+       <option disabled="" selected="" value="">
+        Elige un género
+       </option>
+       <option>
+        Pop
+       </option>
+       <option>
+        Rock
+       </option>
+       <option>
+        Reggaetón
+       </option>
+       <option>
+        Hip-Hop
+       </option>
+       <option>
+        Jazz
+       </option>
+       <option>
+        Música Clásica
+       </option>
+       <option>
+        Electrónica
+       </option>
+       <option>
+        Blues
+       </option>
+       <option>
+        Country
+       </option>
+       <option>
+        Folk
+       </option>
+       <option>
+        Metal
+       </option>
+       <option>
+        Salsa
+       </option>
+      </select>
+      <label class="font-semibold mt-6 mb-2 text-gray-800" for="estilo">
+       Elegir Estilo de la Canción
+      </label>
+      <select class="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" id="estilo">
+       <option disabled="" selected="" value="">
+        Elige un estilo
+       </option>
+       <option>
+        Balada
+       </option>
+       <option>
+        Rap
+       </option>
+       <option>
+        Dance
+       </option>
+       <option>
+        Acústico
+       </option>
+       <option>
+        Instrumental
+       </option>
+       <option>
+        Experimental
+       </option>
+       <option>
+        Latino
+       </option>
+       <option>
+        Funk
+       </option>
+       <option>
+        Reggae
+       </option>
+      </select>
+     </div>
+     <!-- Vista Previa y Tiempo Real -->
+     <div class="flex flex-col">
+      <h3 class="font-semibold mb-2 text-gray-800">
+       Vista de Tiempo Real
+      </h3>
+      <div aria-live="polite" class="flex-grow border border-gray-300 rounded-md p-4 bg-gray-50 overflow-y-auto text-gray-700 whitespace-pre-wrap" id="preview">
+       Aquí podrás ver y escuchar tu canción en tiempo real mientras la creas.
+      </div>
+      <button class="mt-4 bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition self-start flex items-center space-x-2" id="play-preview">
+       <i class="fas fa-play">
+       </i>
+       <span>
+        Reproducir
+       </span>
+      </button>
+     </div>
+    </div>
+   </section>
+   <!-- Voces -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="voces">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Voces
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <!-- Selección de Voz -->
+     <div class="flex flex-col">
+      <label class="font-semibold mb-2 text-gray-800">
+       Tipo de Voz
+      </label>
+      <div class="space-y-3">
+       <label class="inline-flex items-center space-x-2">
+        <input checked="" class="form-radio text-indigo-600" name="tipo-voz" type="radio" value="masculina"/>
+        <span>
+         Voz Masculina
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-radio text-indigo-600" name="tipo-voz" type="radio" value="femenina"/>
+        <span>
+         Voz Femenina
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-radio text-indigo-600" name="tipo-voz" type="radio" value="duo"/>
+        <span>
+         Dúo Vocal
+        </span>
+       </label>
+      </div>
+     </div>
+     <!-- Personalización de Voz -->
+     <div class="flex flex-col space-y-6">
+      <div>
+       <label class="font-semibold mb-2 text-gray-800 block" for="tono">
+        Tono
+       </label>
+       <input aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" class="w-full" id="tono" max="100" min="0" type="range" value="50"/>
+      </div>
+      <div>
+       <label class="font-semibold mb-2 text-gray-800 block" for="ritmo">
+        Ritmo
+       </label>
+       <input aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" class="w-full" id="ritmo" max="100" min="0" type="range" value="50"/>
+      </div>
+      <div>
+       <label class="font-semibold mb-2 text-gray-800 block" for="velocidad">
+        Velocidad
+       </label>
+       <input aria-valuemax="2" aria-valuemin="0.5" aria-valuenow="1" class="w-full" id="velocidad" max="2" min="0.5" step="0.01" type="range" value="1"/>
+      </div>
+     </div>
+     <!-- Visualización de Voz -->
+     <div class="flex flex-col items-center justify-center space-y-4">
+      <img alt="Representación gráfica de ondas de voz masculinas, femeninas y dúo vocal en colores azul y rosa, con animaciones de sonido" class="rounded-md shadow-md" height="200" src="https://storage.googleapis.com/a1aa/image/5915b79b-4a55-46ad-b50f-6ffb9aefc727.jpg" width="300"/>
+      <p class="text-gray-600 text-center">
+       Ajusta los controles para personalizar el tono, ritmo y velocidad de la voz seleccionada.
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- Instrumentos y Acompañamiento Musical -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="instrumentos">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Instrumentos y Acompañamiento Musical
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <!-- Selección de Instrumentos -->
+     <div class="flex flex-col">
+      <label class="font-semibold mb-2 text-gray-800">
+       Instrumentos Virtuales
+      </label>
+      <div class="space-y-3 max-h-64 overflow-y-auto border border-gray-300 rounded-md p-3 bg-gray-50">
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="bateria"/>
+        <span>
+         Batería
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="guitarra"/>
+        <span>
+         Guitarra
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="piano"/>
+        <span>
+         Piano
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="sintetizador"/>
+        <span>
+         Sintetizador
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="bajo"/>
+        <span>
+         Bajo
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="violin"/>
+        <span>
+         Violín
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="trompeta"/>
+        <span>
+         Trompeta
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="saxofon"/>
+        <span>
+         Saxofón
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="arpa"/>
+        <span>
+         Arpa
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox" value="percusion"/>
+        <span>
+         Percusión
+        </span>
+       </label>
+      </div>
+     </div>
+     <!-- Loop Creator -->
+     <div class="flex flex-col">
+      <label class="font-semibold mb-2 text-gray-800">
+       Loop Creator
+      </label>
+      <div class="border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-col space-y-4" id="loop-creator">
+       <div class="flex flex-wrap gap-3 justify-center">
+        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition" type="button">
+         Añadir Loop de Batería
+        </button>
+        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition" type="button">
+         Añadir Loop de Guitarra
+        </button>
+        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition" type="button">
+         Añadir Loop de Piano
+        </button>
+        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition" type="button">
+         Añadir Loop de Sintetizador
+        </button>
+       </div>
+       <div class="h-40 bg-white border border-gray-300 rounded-md p-3 overflow-auto text-gray-700 font-mono text-sm" id="loop-display">
+        Aquí se mostrarán los loops añadidos y podrás combinarlos visualmente.
+       </div>
+      </div>
+     </div>
+     <!-- Visualización Instrumentos -->
+     <div class="flex flex-col items-center justify-center space-y-4">
+      <img alt="Imagen ilustrativa de instrumentos virtuales como batería, guitarra, piano y sintetizador en una interfaz digital moderna" class="rounded-md shadow-md" height="200" src="https://storage.googleapis.com/a1aa/image/35027b16-07c7-4e41-f78b-aba81846e48a.jpg" width="300"/>
+      <p class="text-gray-600 text-center">
+       Selecciona y mezcla instrumentos para crear el acompañamiento perfecto para tu canción.
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- Panel de Administración -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="panel">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Panel de Administración
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+     <!-- Gestión de Funcionalidades -->
+     <div>
+      <h3 class="font-semibold text-gray-800 mb-3">
+       Gestión de Funcionalidades
+      </h3>
+      <div class="space-y-3">
+       <label class="inline-flex items-center space-x-2">
+        <input checked="" class="form-checkbox text-indigo-600" type="checkbox"/>
+        <span>
+         Editor de Letra
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input checked="" class="form-checkbox text-indigo-600" type="checkbox"/>
+        <span>
+         Selector de Género y Estilo
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input checked="" class="form-checkbox text-indigo-600" type="checkbox"/>
+        <span>
+         Personalización de Voces
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input checked="" class="form-checkbox text-indigo-600" type="checkbox"/>
+        <span>
+         Loop Creator
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox"/>
+        <span>
+         Monetización de Canciones
+        </span>
+       </label>
+       <label class="inline-flex items-center space-x-2">
+        <input class="form-checkbox text-indigo-600" type="checkbox"/>
+        <span>
+         Foros y Comunidad
+        </span>
+       </label>
+      </div>
+     </div>
+     <!-- Control de Accesos -->
+     <div>
+      <h3 class="font-semibold text-gray-800 mb-3">
+       Control de Accesos
+      </h3>
+      <table class="w-full text-left text-sm border border-gray-300 rounded-md overflow-hidden">
+       <thead class="bg-indigo-100 text-indigo-700 font-semibold">
+        <tr>
+         <th class="px-4 py-2 border-r border-indigo-200">
+          Usuario
+         </th>
+         <th class="px-4 py-2 border-r border-indigo-200">
+          Rol
+         </th>
+         <th class="px-4 py-2">
+          Permisos
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr class="border-t border-gray-200 hover:bg-indigo-50">
+         <td class="px-4 py-2 border-r border-gray-200">
+          ana_musica
+         </td>
+         <td class="px-4 py-2 border-r border-gray-200">
+          Creadora
+         </td>
+         <td class="px-4 py-2">
+          Crear, Editar, Compartir
+         </td>
+        </tr>
+        <tr class="border-t border-gray-200 hover:bg-indigo-50">
+         <td class="px-4 py-2 border-r border-gray-200">
+          juan_admin
+         </td>
+         <td class="px-4 py-2 border-r border-gray-200">
+          Administrador
+         </td>
+         <td class="px-4 py-2">
+          Gestionar Plataforma, Usuarios
+         </td>
+        </tr>
+        <tr class="border-t border-gray-200 hover:bg-indigo-50">
+         <td class="px-4 py-2 border-r border-gray-200">
+          maria_colab
+         </td>
+         <td class="px-4 py-2 border-r border-gray-200">
+          Colaboradora
+         </td>
+         <td class="px-4 py-2">
+          Editar, Comentar
+         </td>
+        </tr>
+        <tr class="border-t border-gray-200 hover:bg-indigo-50">
+         <td class="px-4 py-2 border-r border-gray-200">
+          carlos_ventas
+         </td>
+         <td class="px-4 py-2 border-r border-gray-200">
+          Ventas
+         </td>
+         <td class="px-4 py-2">
+          Monetización, Reportes
+         </td>
+        </tr>
+        <tr class="border-t border-gray-200 hover:bg-indigo-50">
+         <td class="px-4 py-2 border-r border-gray-200">
+          laura_usuario
+         </td>
+         <td class="px-4 py-2 border-r border-gray-200">
+          Usuario
+         </td>
+         <td class="px-4 py-2">
+          Crear, Compartir
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+   <!-- Monetización y Compartir -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="monetizacion">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Monetización y Compartir
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+     <div>
+      <h3 class="font-semibold text-gray-800 mb-3">
+       Monetización de Canciones
+      </h3>
+      <p class="mb-4 text-gray-700">
+       Permite a los usuarios vender sus canciones dentro de la plataforma o compartirlas en redes sociales.
+      </p>
+      <button class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition flex items-center space-x-2" type="button">
+       <i class="fas fa-dollar-sign">
+       </i>
+       <span>
+        Activar Monetización
+       </span>
+      </button>
+     </div>
+     <div>
+      <h3 class="font-semibold text-gray-800 mb-3">
+       Compartir en Redes Sociales
+      </h3>
+      <div class="flex space-x-4 text-gray-700 text-2xl">
+       <a aria-label="Compartir en Facebook" class="hover:text-indigo-600 transition" href="#">
+        <i class="fab fa-facebook-square">
+        </i>
+       </a>
+       <a aria-label="Compartir en Twitter" class="hover:text-indigo-600 transition" href="#">
+        <i class="fab fa-twitter-square">
+        </i>
+       </a>
+       <a aria-label="Compartir en Instagram" class="hover:text-indigo-600 transition" href="#">
+        <i class="fab fa-instagram-square">
+        </i>
+       </a>
+       <a aria-label="Compartir en WhatsApp" class="hover:text-indigo-600 transition" href="#">
+        <i class="fab fa-whatsapp-square">
+        </i>
+       </a>
+       <a aria-label="Compartir en LinkedIn" class="hover:text-indigo-600 transition" href="#">
+        <i class="fab fa-linkedin">
+        </i>
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Colaboración y Exportar -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="colaboracion">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Colaboración y Exportar
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+     <div>
+      <h3 class="font-semibold text-gray-800 mb-3">
+       Invitar a Colaborar
+      </h3>
+      <p class="mb-4 text-gray-700">
+       Invita a otros usuarios a colaborar en tu canción. Comparte archivos, aporta letras y modifica la composición juntos.
+      </p>
+      <form class="flex flex-col space-y-4 max-w-md">
+       <input class="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Correo electrónico del colaborador" required="" type="email"/>
+       <select class="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" required="">
+        <option disabled="" selected="" value="">
+         Selecciona el rol
+        </option>
+        <option value="editor">
+         Editor
+        </option>
+        <option value="comentador">
+         Comentador
+        </option>
+        <option value="visualizador">
+         Visualizador
+        </option>
+       </select>
+       <button class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition" type="submit">
+        Enviar Invitación
+       </button>
+      </form>
+     </div>
+     <div>
+      <h3 class="font-semibold text-gray-800 mb-3">
+       Exportar Canción
+      </h3>
+      <p class="mb-4 text-gray-700">
+       Exporta tu canción en varios formatos para compartir o publicar en otras plataformas.
+      </p>
+      <div class="flex flex-col space-y-4 max-w-md">
+       <select class="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" id="formato-exportacion">
+        <option disabled="" selected="" value="">
+         Selecciona formato
+        </option>
+        <option value="mp3">
+         MP3
+        </option>
+        <option value="wav">
+         WAV
+        </option>
+        <option value="flac">
+         FLAC
+        </option>
+        <option value="aac">
+         AAC
+        </option>
+       </select>
+       <button class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition" type="button">
+        Exportar Canción
+       </button>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Música AI -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="musica-ai">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Música AI
+    </h2>
+    <p class="mb-6 text-gray-700 max-w-4xl mx-auto text-center">
+     Utiliza inteligencia artificial para sugerir mejoras a la letra o composición, como rimas, variaciones melódicas y arreglos personalizados.
+    </p>
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row md:space-x-8 space-y-6 md:space-y-0">
+     <textarea class="flex-grow border border-gray-300 rounded-md p-4 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-sans text-gray-900" id="letra-ai" placeholder="Escribe o pega la letra de tu canción para recibir sugerencias AI..." rows="8"></textarea>
+     <div class="flex flex-col space-y-4">
+      <button class="bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition flex items-center justify-center space-x-2" id="sugerir-rimas">
+       <i class="fas fa-lightbulb">
+       </i>
+       <span>
+        Sugerir Rimas
+       </span>
+      </button>
+      <button class="bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition flex items-center justify-center space-x-2" id="variaciones-melodicas">
+       <i class="fas fa-music">
+       </i>
+       <span>
+        Variaciones Melódicas
+       </span>
+      </button>
+      <button class="bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition flex items-center justify-center space-x-2" id="arreglos-personalizados">
+       <i class="fas fa-cogs">
+       </i>
+       <span>
+        Arreglos Personalizados
+       </span>
+      </button>
+     </div>
+    </div>
+    <div aria-live="polite" class="mt-6 max-w-4xl mx-auto bg-gray-50 border border-gray-300 rounded-md p-4 text-gray-700 min-h-[100px]" id="ai-suggestions">
+     Aquí aparecerán las sugerencias generadas por la inteligencia artificial.
+    </div>
+   </section>
+   <!-- Espacio de Comunidad -->
+   <section class="bg-white rounded-lg shadow-md p-8" id="comunidad">
+    <h2 class="text-3xl font-semibold text-indigo-700 mb-6">
+     Espacio de Comunidad
+    </h2>
+    <p class="mb-6 text-gray-700 max-w-4xl mx-auto text-center">
+     Foros y grupos de discusión para que los usuarios se conecten, compartan sus creaciones y colaboren en proyectos musicales.
+    </p>
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+     <article class="bg-indigo-50 rounded-md p-6 shadow-sm flex flex-col">
+      <h3 class="text-xl font-semibold text-indigo-700 mb-2">
+       Foro General
+      </h3>
+      <p class="text-gray-700 flex-grow">
+       Discute temas generales sobre música, técnicas de composición y novedades en la plataforma.
+      </p>
+      <a class="mt-4 inline-block text-indigo-600 font-semibold hover:underline self-start" href="#">
+       Entrar al Foro
+      </a>
+     </article>
+     <article class="bg-indigo-50 rounded-md p-6 shadow-sm flex flex-col">
+      <h3 class="text-xl font-semibold text-indigo-700 mb-2">
+       Grupos de Género
+      </h3>
+      <p class="text-gray-700 flex-grow">
+       Únete a grupos específicos de géneros musicales para compartir y aprender con otros creadores.
+      </p>
+      <a class="mt-4 inline-block text-indigo-600 font-semibold hover:underline self-start" href="#">
+       Ver Grupos
+      </a>
+     </article>
+     <article class="bg-indigo-50 rounded-md p-6 shadow-sm flex flex-col">
+      <h3 class="text-xl font-semibold text-indigo-700 mb-2">
+       Proyectos Colaborativos
+      </h3>
+      <p class="text-gray-700 flex-grow">
+       Participa en proyectos colaborativos abiertos y aporta tu talento a canciones en desarrollo.
+      </p>
+      <a class="mt-4 inline-block text-indigo-600 font-semibold hover:underline self-start" href="#">
+       Explorar Proyectos
+      </a>
+     </article>
+    </div>
+   </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 mt-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center text-gray-600 text-sm">
+    <p>
+     © 2024 MusicLab. Todos los derechos reservados.
+    </p>
+    <div class="flex space-x-6 mt-4 md:mt-0">
+     <a aria-label="Facebook" class="hover:text-indigo-600 transition" href="#">
+      <i class="fab fa-facebook-f">
+      </i>
+     </a>
+     <a aria-label="Twitter" class="hover:text-indigo-600 transition" href="#">
+      <i class="fab fa-twitter">
+      </i>
+     </a>
+     <a aria-label="Instagram" class="hover:text-indigo-600 transition" href="#">
+      <i class="fab fa-instagram">
+      </i>
+     </a>
+     <a aria-label="LinkedIn" class="hover:text-indigo-600 transition" href="#">
+      <i class="fab fa-linkedin-in">
+      </i>
+     </a>
+    </div>
+   </div>
+  </footer>
+  <script>
+   // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Simple preview update for letra textarea
+    const letraTextarea = document.getElementById('letra');
+    const previewDiv = document.getElementById('preview');
+    letraTextarea.addEventListener('input', () => {
+      previewDiv.textContent = letraTextarea.value || 'Aquí podrás ver y escuchar tu canción en tiempo real mientras la creas.';
+    });
+
+    // Play preview button (dummy)
+    const playBtn = document.getElementById('play-preview');
+    playBtn.addEventListener('click', () => {
+      alert('Reproducción en tiempo real no implementada en esta demo.');
+    });
+
+    // AI Music suggestions dummy handlers
+    const aiSuggestions = document.getElementById('ai-suggestions');
+    document.getElementById('sugerir-rimas').addEventListener('click', () => {
+      aiSuggestions.textContent = 'Sugerencias de rimas generadas por IA: amor - dolor, canción - pasión, ritmo - infinito...';
+    });
+    document.getElementById('variaciones-melodicas').addEventListener('click', () => {
+      aiSuggestions.textContent = 'Variaciones melódicas sugeridas: cambio de escala a menor, uso de arpegios, ritmo sincopado...';
+    });
+    document.getElementById('arreglos-personalizados').addEventListener('click', () => {
+      aiSuggestions.textContent = 'Arreglos personalizados: incorporación de cuerdas, efectos de eco, armonías vocales añadidas...';
+    });
+  </script>
+ </body>
+</html>
